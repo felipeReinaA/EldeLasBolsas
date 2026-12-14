@@ -53,7 +53,7 @@ h += '</div></div><div class="step"><b><i>2</i>Color</b><div class="dots" role="
 P.colors.forEach(function (c, i) {
   h += '<label><input type="radio" name="c" value="' + c + '"' + (i ? "" : " checked") + '><span style="background:' + COLORS[c].dot + '" title="' + c + '"></span></label>';
 });
-h += '</div></div><div class="step"><b><i>3</i>Aditamento</b><label class="opt-row"><input type="checkbox" class="vl"> Válvula desgasificadora <em>+' + money(VALVE) + "</em></label>";
+h += '</div></div><div class="step"><b><i>3</i>Aditamento</b><label class="opt-row"><input type="checkbox" class="vl"> <span class="vt">Sin válvula desgasificadora</span> <em>+' + money(VALVE) + "</em></label>";
 if (P.zipper) h += '<small class="note">El zipper resellable ya viene instalado, sin costo adicional.</small>';
 h += '</div><div class="step"><b><i>4</i>Impresión</b><select class="pt" aria-label="Tipo de impresión"><option>Genérica (sin impresión)</option><option>Serigrafía (se cotiza)</option><option>Impresión digital (se cotiza)</option></select></div>';
 cfg.innerHTML = h;
@@ -162,8 +162,9 @@ function update() {
   var total = s[1] + (v ? VALVE : 0);
   var list = slides(), e = list[cur(list)];
   root.querySelector(".pv").textContent = money(total);
-  root.querySelector(".pl").textContent = v ? "Tu selección" : "Bolsa básica";
-  root.querySelector(".ps").textContent = s[0] + " · " + c + (v ? " · con válvula" : " · sin válvula");
+  root.querySelector(".pl").textContent = v ? "Con válvula" : "Sin válvula";
+  root.querySelector(".vt").textContent = v ? "Con válvula desgasificadora" : "Sin válvula desgasificadora";
+  root.querySelector(".ps").textContent = s[0] + " · " + c;
   view.classList.toggle("fi", e.k === "i");
   cap.textContent = e.cap;
   cap.hidden = e.k === "i";
